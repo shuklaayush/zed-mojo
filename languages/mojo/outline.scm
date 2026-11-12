@@ -13,7 +13,7 @@
   name: (_) @name) @item
 
 (function_definition
-  "async"? @context
+  ["async" "__async"]? @context
   "def" @context
   name: (identifier) @name) @item
 
@@ -21,6 +21,12 @@
   "__mlir_region" @context
   name: (identifier) @name) @item
 
-(comptime_declaration
+(assignment
   "comptime" @context
+  left: (identifier) @name) @item
+
+(enum_definition
+  "__enum" @context
   name: (identifier) @name) @item
+
+(enum_case name: (identifier) @name) @item

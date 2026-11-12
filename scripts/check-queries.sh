@@ -14,10 +14,13 @@ XDG_CACHE_HOME=${XDG_CACHE_HOME:-/tmp/zed-mojo-tree-sitter-cache}
 export XDG_CACHE_HOME
 cd "$grammar_dir"
 
+# Force a build from this checkout before querying. Other Mojo checkouts can
+# share the CLI cache name even when their generated parsers differ.
+"$tree_sitter" parse --grammar-path "$PWD" --quiet "$repo_root"/tests/fixtures/*.mojo
+
 for fixture in "$repo_root"/tests/fixtures/*.mojo; do
   for query in "$repo_root"/languages/mojo/*.scm; do
     "$tree_sitter" query "$query" "$fixture" --quiet
   done
-  "$tree_sitter" parse --quiet "$fixture"
 done
 echo "all Mojo queries compile and every syntax fixture parses"

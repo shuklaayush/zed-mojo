@@ -6,7 +6,7 @@ license = "MIT"
 authors = ["Ayush Shukla <ayush@shuklaayu.sh>"]
 description = "Mojo language support for Zed"
 repository = "https://github.com/shuklaayush/zed-mojo"
-rust-version = "1.97.1"
+rust-version = "1.100.0"
 publish = false
 
 [lib]

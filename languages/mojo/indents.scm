@@ -5,6 +5,8 @@
 (function_definition) @start.def
 (mlir_region) @start.mlir_region
 (class_definition) @start.struct
+(enum_definition) @start.enum
+(match_statement) @start.match
 (trait_definition) @start.trait
 (extension_definition) @start.extension
 (if_statement) @start.if

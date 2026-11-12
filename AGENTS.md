@@ -14,6 +14,9 @@ Zed extension.
 - Cargo and extension metadata use `Ayush Shukla <ayush@shuklaayu.sh>`.
 - Preserve upstream license notices when copying material; prefer deriving
   syntax fixtures and snippets directly from the Modular language reference.
+- Use Conventional Commits: `type(scope): description`, with an optional
+  scope and an imperative description (for example,
+  `feat(mojo): update dependencies and support current syntax`).
 
 ## Updating every dependency surface
 

@@ -9,6 +9,8 @@
 [
   (class_definition
     body: (block) @class.inside)
+  (enum_definition
+    body: (block) @class.inside)
   (trait_definition
     body: (block) @class.inside)
   (extension_definition

@@ -105,5 +105,20 @@
     "prefix": "test",
     "body": ["def test_${1:name}() raises:", "    ${0:pass}"],
     "description": "Create a Mojo test function"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": ["__enum ${1:Name}:", "    case ${2:value}", "    $0"],
+    "description": "Create a Mojo enum"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": ["match ${1:value}:", "    case ${2:pattern}:", "        ${0:pass}"],
+    "description": "Match a value against a pattern"
+  },
+  "If case": {
+    "prefix": "ifcase",
+    "body": ["if case .Some(${1:value}) = ${2:optional}:", "    ${0:pass}"],
+    "description": "Bind an optional payload when present"
   }
 }

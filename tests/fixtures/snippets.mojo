@@ -50,3 +50,15 @@ def main() raises:
         raise Error("message")
     except error:
         print(error)
+
+__enum ExampleEnum:
+    case value
+
+def match_value(value: Optional[Int]):
+    match value:
+        case .Some(payload):
+            print(payload)
+        case .None:
+            pass
+    if case .Some(payload) = value:
+        print(payload)

@@ -6,7 +6,11 @@ outline and text objects, snippets, run tasks, `mojo-lsp-server`, and
 
 Parsing uses
 [`shuklaayush/tree-sitter-mojo`](https://github.com/shuklaayush/tree-sitter-mojo).
-The extension supports macOS and Linux.
+The grammar fork tracks [Lukas Hermann’s upstream](https://github.com/lsh/tree-sitter-mojo),
+whose [public profile lists Modular](https://github.com/lsh). It includes current
+Mojo enums, leading-dot members, `if case`/`while case`, `comptime match`,
+constraint diagnostics (`where … else`), and `__async`/`__await`. The extension
+supports macOS and Linux.
 
 ## Install for development
 
@@ -153,6 +157,16 @@ TREE_SITTER=/path/to/tree-sitter \
 scripts/check-all.sh
 ```
 
+To check current syntax against a local Modular checkout, including stdlib
+tests and semantic compile-fail examples in the documentation:
+
+```sh
+TREE_SITTER="$PWD/grammars/mojo/node_modules/.bin/tree-sitter" \
+python3 scripts/check-modular.py ../modular
+```
+
+The CLI is pinned to 0.27.2 and the grammar retains ABI 15 for Zed. ESLint
+stays on 9.39.5, the newest version compatible with the grammar lint plugin.
 See [AGENTS.md](AGENTS.md) for update and validation details.
 
 ## License

@@ -39,3 +39,33 @@ def main() raises:
     var counter = Counter(1)
     counter.update(2)
     print(counter.doubled())
+
+# Current enum, pattern matching, and constraint syntax.
+__enum Result(ImplicitlyCopyable):
+    case success(Int)
+    case failure
+
+def unwrap(value: Result) raises -> Int:
+    if case .success(var result) = value:
+        return result
+    raise Error("failure")
+
+def classify(value: Int) -> Int where True else "unreachable":
+    comptime match Int:
+        case == Int:
+            pass
+    match value:
+        case == 1 | == 2:
+            return 1
+        case _:
+            return 0
+
+@inline(.always)
+def vector() -> SIMD[DType.float32, 4]:
+    return SIMD[.float32, 4](0)
+
+__async def async_add(lhs: Int, rhs: Int) -> Int:
+    return lhs + rhs
+
+__async def async_wrapper() -> Int:
+    return __await async_add(1, 2)

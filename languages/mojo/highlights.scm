@@ -22,8 +22,10 @@
   name: (identifier) @function)
 
 (attribute attribute: (identifier) @property)
+(inferred_attribute attribute: (identifier) @property)
+(enum_case name: (identifier) @constructor)
+(enum_definition name: (identifier) @type)
 (type (identifier) @type)
-(generic_type (identifier) @type)
 
 ((identifier) @type.builtin
   (#eq? @type.builtin "Self"))
@@ -47,11 +49,11 @@
 
 ((decorator
   (identifier) @attribute.builtin)
-  (#match? @attribute.builtin "^(__allow_legacy_custom_self_type|__copy_capture|__nonmaterializable|__parameter|__unsafe_nested_origins_read_only|align|always_inline|deprecated|doc_hidden|explicit_destroy|export|fieldwise_init|implicit|no_inline|noinline|nonmaterializable|parameter|register_passable|stable|staticmethod|unavailable|value)$"))
+  (#match? @attribute.builtin "^(__allow_legacy_custom_self_type|__copy_capture|__nonmaterializable|__parameter|__unsafe_nested_origins_read_only|align|always_inline|deprecated|doc_hidden|explicit_destroy|export|fieldwise_init|implicit|inline|no_inline|noinline|nonmaterializable|parameter|register_passable|stable|staticmethod|unavailable|value)$"))
 
 ((decorator
   (call function: (identifier) @attribute.builtin))
-  (#match? @attribute.builtin "^(__allow_legacy_custom_self_type|__copy_capture|__nonmaterializable|__parameter|__unsafe_nested_origins_read_only|align|always_inline|deprecated|doc_hidden|explicit_destroy|export|fieldwise_init|implicit|no_inline|noinline|nonmaterializable|parameter|register_passable|stable|staticmethod|unavailable|value)$"))
+  (#match? @attribute.builtin "^(__allow_legacy_custom_self_type|__copy_capture|__nonmaterializable|__parameter|__unsafe_nested_origins_read_only|align|always_inline|deprecated|doc_hidden|explicit_destroy|export|fieldwise_init|implicit|inline|no_inline|noinline|nonmaterializable|parameter|register_passable|stable|staticmethod|unavailable|value)$"))
 
 [
   (true)
@@ -179,7 +181,6 @@
   "struct"
   "trait"
   "try"
-  "type"
   "var"
   "while"
   "with"
@@ -192,7 +193,6 @@
 
 [
   "capturing"
-  "escaping"
   "thin"
   "abi"
   "ref"
@@ -200,4 +200,11 @@
 
 "__generator_type" @type.builtin
 "__extension" @keyword
+"__enum" @keyword
+"match" @keyword
+"case" @keyword
 "__mlir_region" @keyword
+
+(equality_alternative_operator) @operator
+
+["__async" "__await"] @keyword
