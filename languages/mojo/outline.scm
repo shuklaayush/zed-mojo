@@ -26,7 +26,7 @@
   left: (identifier) @name) @item
 
 (enum_definition
-  "__enum" @context
+  ["enum" "union" "__enum" "__union"] @context
   name: (identifier) @name) @item
 
 (enum_case name: (identifier) @name) @item

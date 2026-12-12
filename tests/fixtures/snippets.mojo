@@ -51,14 +51,17 @@ def main() raises:
     except error:
         print(error)
 
-__enum ExampleEnum:
+enum ExampleEnum:
     case value
+
+union ExampleUnion:
+    case value(Int)
 
 def match_value(value: Optional[Int]):
     match value:
-        case .Some(payload):
+        case .some(payload):
             print(payload)
-        case .None:
+        case .none:
             pass
-    if case .Some(payload) = value:
+    if case .some(payload) = value:
         print(payload)

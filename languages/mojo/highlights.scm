@@ -200,11 +200,19 @@
 
 "__generator_type" @type.builtin
 "__extension" @keyword
-"__enum" @keyword
+[
+  "enum"
+  "union"
+  "guard"
+  "__enum"
+  "__union"
+  "__guard"
+  "__as"
+] @keyword
 "match" @keyword
 "case" @keyword
 "__mlir_region" @keyword
-
-(equality_alternative_operator) @operator
+"__accesses" @keyword.modifier
+(origin_access ["none" "imm" "mut"] @keyword.modifier)
 
 ["__async" "__await"] @keyword

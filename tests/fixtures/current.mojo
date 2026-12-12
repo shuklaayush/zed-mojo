@@ -40,8 +40,8 @@ def main() raises:
     counter.update(2)
     print(counter.doubled())
 
-# Current enum, pattern matching, and constraint syntax.
-__enum Result(ImplicitlyCopyable):
+# Current enum, union, pattern matching, and constraint syntax.
+union Result(ImplicitlyCopyable):
     case success(Int)
     case failure
 
@@ -69,3 +69,26 @@ __async def async_add(lhs: Int, rhs: Int) -> Int:
 
 __async def async_wrapper() -> Int:
     return __await async_add(1, 2)
+
+enum Transport(Writable):
+    case tcp
+    case udp
+
+def first_or_zero(values: List[Int]) -> Int:
+    guard case .some(index) = values.find(1) else:
+        return 0
+    guard index > 0 else:
+        return -1
+    return index
+
+def add(a: Int32, b: Int32) abi(.c) -> Int32:
+    return a + b
+
+def lambdas(values: List[Int], limit: Int) -> Int:
+    var c_add: def(Int32, Int32) thin abi(.c) -> Int32 = add
+    var f = lambda (x: Int) {} -> Int: x + 1
+    var below = lambda x {limit}: x < limit
+    var describe = lambda n -> String: String(n)
+    var total = lambda lhs, rhs: lhs + rhs
+    _ = c_add, below, describe, total
+    return f(limit)

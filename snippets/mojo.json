@@ -108,8 +108,23 @@
   },
   "Enum": {
     "prefix": "enum",
-    "body": ["__enum ${1:Name}:", "    case ${2:value}", "    $0"],
+    "body": ["enum ${1:Name}:", "    case ${2:value}", "    $0"],
     "description": "Create a Mojo enum"
+  },
+  "Union": {
+    "prefix": "union",
+    "body": ["union ${1:Name}:", "    case ${2:value}(${3:Int})", "    $0"],
+    "description": "Create a Mojo union"
+  },
+  "Guard": {
+    "prefix": "guard",
+    "body": ["guard ${1:condition} else:", "    ${2:return}", "$0"],
+    "description": "Exit early unless a condition holds"
+  },
+  "Guard case": {
+    "prefix": "guardcase",
+    "body": ["guard case .some(${1:value}) = ${2:optional} else:", "    ${3:return}", "$0"],
+    "description": "Bind an optional payload or exit early"
   },
   "Match": {
     "prefix": "match",
@@ -118,7 +133,7 @@
   },
   "If case": {
     "prefix": "ifcase",
-    "body": ["if case .Some(${1:value}) = ${2:optional}:", "    ${0:pass}"],
+    "body": ["if case .some(${1:value}) = ${2:optional}:", "    ${0:pass}"],
     "description": "Bind an optional payload when present"
   }
 }
