@@ -9,7 +9,7 @@ snippets = ["./snippets/mojo.json"]
 
 [grammars.mojo]
 repository = "https://github.com/shuklaayush/tree-sitter-mojo"
-rev = "1bbd3670b97e9b544531b611644e9d9064bf16b1"
+rev = "7474da3d93d3a22f4bb3b631f33b430f019222ec"
 
 [language_servers.mojo-lsp-server]
 name = "Mojo LSP"
